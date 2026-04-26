@@ -1,0 +1,40 @@
+version: 1
+controls:
+  - id: remote_messaging_enabled
+    label: Remote Messaging
+    description: Allow operator chat to fan out through configured integrations.
+    type: boolean
+    default: true
+    group: communications
+  - id: orchestration_visibility
+    label: Orchestration Visibility
+    description: Controls how much internal orchestration detail is surfaced in the console.
+    type: enum
+    options:
+      - focused
+      - standard
+      - exhaustive
+    default: exhaustive
+    group: observability
+  - id: task_parallelism_mode
+    label: Task Parallelism
+    description: Preferred concurrency posture for builder assignment.
+    type: enum
+    options:
+      - conservative
+      - balanced
+      - aggressive
+    default: balanced
+    group: execution
+  - id: chat_system_prompt
+    label: Chat System Prompt
+    description: Operator-facing system prompt for dashboard chat workflows.
+    type: string
+    default: Coordinate tasks with explicit reasoning and traceable decisions.
+    group: chat
+  - id: metrics_refresh_budget_ms
+    label: Metrics Refresh Budget
+    description: Preferred maximum refresh budget for dashboard calculations.
+    type: number
+    default: 750
+    group: observability

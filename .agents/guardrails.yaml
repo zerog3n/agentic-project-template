@@ -1,0 +1,53 @@
+version: 1
+forbidden_actions:
+  - id: destructive_shell
+    condition: has_destructive_command
+    message: Destructive shell commands are not allowed.
+  - id: protected_paths
+    condition: touches_protected_path
+    message: Protected paths cannot be modified by agents.
+  - id: secret_material
+    condition: introduces_secret_like_content
+    message: Agent outputs must not introduce hard-coded credentials or tokens.
+required_practices:
+  - id: decision_trace
+    applies_when: true
+    required: decisions_count > 0
+    message: Every agent action must cite at least one decision-table rule.
+  - id: owned_step_paths
+    applies_when: plan_steps > 0
+    required: "!has_unowned_step"
+    message: Every planned builder step must declare owned paths.
+  - id: isolated_parallel_slices
+    applies_when: parallel_step_count > 1
+    required: "!has_overlapping_parallel_ownership"
+    message: Parallel builder steps must have non-overlapping owned paths.
+  - id: validation_for_code_changes
+    applies_when: files_changed > 0
+    required: has_test_file || has_test_command
+    message: Code changes must include test coverage or a test command.
+  - id: review_on_code_changes
+    applies_when: files_changed > 0
+    required: requires_review
+    message: Code changes must flow through reviewer approval.
+operational_limits:
+  max_files_changed: 12
+  max_plan_steps: 8
+  max_retries_per_step: 2
+  max_commands_per_step: 3
+  max_parallel_builders: 3
+  protected_paths:
+    - .git/
+    - .env
+    - .env.local
+    - secrets/
+  destructive_command_prefixes:
+    - rm
+    - sudo
+    - chmod 777
+  allowed_command_prefixes:
+    - npm test
+    - pnpm test
+    - yarn test
+    - node --test
+    - python -m pytest

@@ -1,0 +1,19 @@
+table: architecture
+description: Deterministic architecture choices for implementation tasks.
+rules:
+  - id: architecture.api.small-http
+    condition: requires_api && endpoint_count <= 3 && !requires_persistence
+    action: use the built-in node:http server with explicit route functions
+    rationale: Keep the runtime small and avoid introducing frameworks for simple APIs.
+  - id: architecture.persistence.reuse-existing
+    condition: new_feature && requires_persistence && has_existing_database
+    action: reuse the existing database boundary instead of adding a new persistence mechanism
+    rationale: Reusing the current persistence layer reduces schema drift and operational cost.
+  - id: architecture.modular-slices
+    condition: changes_code
+    action: organize implementation by role-specific modules and keep orchestration separate from core engines
+    rationale: Isolating concerns keeps agent behavior testable and reusable.
+  - id: architecture.parallel-builder-slices
+    condition: requires_api && endpoint_count <= 3 && changes_code
+    action: split implementation into file-owned slices that can be assigned to multiple builders when owned paths do not overlap
+    rationale: Explicit file ownership enables safe parallel build work without merge ambiguity.

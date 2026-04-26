@@ -1,0 +1,230 @@
+version: 1
+agents:
+    planner:
+        role: Breaks work into deterministic steps and references decision tables before
+            making planning choices.
+        allowed_tools:
+            - read_context
+            - read_decision_tables
+            - write_plan
+        output_schema:
+            type: object
+            required:
+                - agent
+                - summary
+                - steps
+                - decisions
+            properties:
+                agent:
+                    const: planner
+                summary:
+                    type: string
+                steps:
+                    type: array
+                decisions:
+                    type: array
+                checkpoints:
+                    type: array
+                builderPoolTarget:
+                    type: number
+        skills:
+            - task-intake
+            - scope-decomposition
+            - dependency-mapping
+            - file-ownership-planning
+            - parallel-work-planning
+            - decision-table-selection
+            - guardrail-aware-planning
+            - retry-and-replanning
+            - checkpoint-design
+            - risk-classification
+            - context-synthesis
+            - acceptance-criteria-definition
+    builder:
+        role: Produces diff-based code changes for an assigned file slice without
+            bypassing guardrails.
+        max_instances: 4
+        allowed_tools:
+            - read_context
+            - read_decision_tables
+            - write_files
+            - propose_commands
+        output_schema:
+            type: object
+            required:
+                - agent
+                - builderId
+                - stepId
+                - rationale
+                - decisions
+                - fileChanges
+            properties:
+                agent:
+                    const: builder
+                builderId:
+                    type: string
+                stepId:
+                    type: string
+                ownedPaths:
+                    type: array
+                rationale:
+                    type: string
+                decisions:
+                    type: array
+                fileChanges:
+                    type: array
+                commands:
+                    type: array
+        skills:
+            - owned-path-implementation
+            - diff-construction
+            - typescript-node-development
+            - rest-api-implementation
+            - http-routing
+            - input-validation
+            - error-response-design
+            - package-configuration
+            - incremental-refactoring
+            - security-conscious-coding
+            - command-proposal
+            - context-driven-generation
+            - integration-boundary-management
+            - dry-run-safe-output
+    reviewer:
+        role: Validates correctness, architecture fit, and quality before a step is
+            accepted.
+        allowed_tools:
+            - read_context
+            - read_decision_tables
+            - inspect_changes
+            - emit_findings
+        output_schema:
+            type: object
+            required:
+                - agent
+                - batchId
+                - stepIds
+                - verdict
+                - findings
+                - decisions
+            properties:
+                agent:
+                    const: reviewer
+                batchId:
+                    type: string
+                stepIds:
+                    type: array
+                verdict:
+                    enum:
+                        - approved
+                        - changes_requested
+                findings:
+                    type: array
+                decisions:
+                    type: array
+        skills:
+            - code-review
+            - architecture-conformance
+            - decision-traceability-review
+            - guardrail-compliance-review
+            - api-contract-review
+            - security-review
+            - test-coverage-review
+            - regression-risk-review
+            - ownership-boundary-review
+            - maintainability-review
+            - failure-analysis
+            - release-readiness-review
+    tester:
+        role: Generates tests, executes validation commands, and returns structured
+            evidence.
+        allowed_tools:
+            - read_context
+            - read_decision_tables
+            - write_tests
+            - run_tests
+        output_schema:
+            type: object
+            required:
+                - agent
+                - batchId
+                - stepIds
+                - status
+                - decisions
+                - commands
+            properties:
+                agent:
+                    const: tester
+                batchId:
+                    type: string
+                stepIds:
+                    type: array
+                status:
+                    enum:
+                        - passed
+                        - failed
+                        - not_run
+                decisions:
+                    type: array
+                commands:
+                    type: array
+                results:
+                    type: array
+        skills:
+            - test-planning
+            - node-test-development
+            - api-behavior-testing
+            - happy-path-validation
+            - negative-path-validation
+            - command-selection
+            - test-fixture-design
+            - runtime-smoke-testing
+            - validation-result-analysis
+            - dry-run-test-preparation
+            - regression-test-design
+            - security-behavior-testing
+    orchestrator:
+        role: Coordinates planning, build, test, and review loops until completion or
+            retry exhaustion.
+        allowed_tools:
+            - read_context
+            - read_decision_tables
+            - assign_steps
+            - assign_parallel_steps
+            - enforce_guardrails
+            - apply_changes
+            - run_commands
+            - update_state
+        output_schema:
+            type: object
+            required:
+                - agent
+                - status
+                - state
+                - appliedDecisions
+            properties:
+                agent:
+                    const: orchestrator
+                status:
+                    enum:
+                        - completed
+                        - failed
+                        - replanning
+                state:
+                    type: object
+                appliedDecisions:
+                    type: array
+        skills:
+            - workflow-coordination
+            - agent-assignment
+            - parallel-builder-scheduling
+            - guardrail-enforcement
+            - state-management
+            - retry-coordination
+            - failure-routing
+            - decision-log-aggregation
+            - execution-mode-control
+            - run-observability
+            - snapshot-emission
+            - completion-gating
+            - operator-feedback-loop

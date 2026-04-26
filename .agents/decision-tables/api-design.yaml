@@ -1,0 +1,15 @@
+table: api-design
+description: Rules for HTTP contract design and endpoint shape.
+rules:
+  - id: api.single-endpoint.get
+    condition: requires_api && endpoint_count == 1 && task_type == "feature"
+    action: implement a GET endpoint with explicit JSON response typing and status handling
+    rationale: A single read-style endpoint is the safest baseline for a simple REST example.
+  - id: api.versioning.prefix
+    condition: requires_api
+    action: mount endpoints under /api/v1 to make future changes additive
+    rationale: Versioned routing avoids breaking callers when the API evolves.
+  - id: api.validation.explicit
+    condition: requires_api
+    action: validate request method and pathname before invoking handlers
+    rationale: Explicit validation keeps the surface deterministic and secure.

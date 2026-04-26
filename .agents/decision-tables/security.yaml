@@ -1,0 +1,15 @@
+table: security
+description: Rules that harden generated code and execution behavior.
+rules:
+  - id: security.no-secrets
+    condition: true
+    action: reject hard-coded credentials and require environment-based configuration
+    rationale: Secrets must not be embedded in generated source.
+  - id: security.method-gating
+    condition: requires_api
+    action: return 405 for unsupported methods and 404 for unknown routes
+    rationale: Constraining the surface area reduces accidental exposure.
+  - id: security.output-bounds
+    condition: changes_code
+    action: cap file and command counts using guardrail operational limits before execution
+    rationale: Bounded execution reduces blast radius during iterative loops.

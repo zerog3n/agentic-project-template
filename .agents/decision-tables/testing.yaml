@@ -1,0 +1,15 @@
+table: testing
+description: Rules for validation depth and test generation.
+rules:
+  - id: testing.feature.requires-coverage
+    condition: changes_code && task_type == "feature"
+    action: add at least one automated happy-path test and one routing/error-path test
+    rationale: Feature work needs coverage for both expected and boundary behavior.
+  - id: testing.node-builtins
+    condition: requires_api && endpoint_count <= 3
+    action: use node:test and node:assert for zero-dependency validation
+    rationale: Built-in test tooling keeps the stack maintainable in small services.
+  - id: testing.execution.command
+    condition: changes_code
+    action: run node --test after build artifacts are available
+    rationale: Test execution should be explicit and reproducible.
